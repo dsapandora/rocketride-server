@@ -123,8 +123,8 @@
 				"title": "Mistral: Devstral 2 2512",
 				"model": "devstral-2512",
 				"modelSource": "provider",
-				"modelTotalTokens": 262144, // openrouter
-				"modelOutputTokens": 209715, // openrouter
+				"modelTotalTokens": 262144, // manual
+				"modelOutputTokens": 209715, // manual
 				"apikey": ""
 			},
 			"devstral-latest": {
@@ -219,8 +219,8 @@
 				"title": "Mistral: Mistral Medium 3",
 				"model": "mistral-medium-3",
 				"modelSource": "provider",
-				"modelTotalTokens": 131072, // openrouter
-				"modelOutputTokens": 104857, // openrouter
+				"modelTotalTokens": 131072, // manual
+				"modelOutputTokens": 104857, // manual
 				"apikey": ""
 			},
 			"mistral-medium-3-5": {
@@ -313,16 +313,22 @@
 				"title": "Mistral Large 2407",
 				"model": "mistral-large-2407",
 				"modelSource": "openrouter",
-				"modelTotalTokens": 131072, // openrouter
-				"modelOutputTokens": 104857, // openrouter
+				"modelTotalTokens": 131072, // manual
+				"modelOutputTokens": 104857, // manual
+				"deprecated": true,
+				"deprecatedBy": "openrouter",
+				"migration": "Model no longer listed in OpenRouter. Please select a current model.",
 				"apikey": ""
 			},
 			"mistral-medium-3-1": {
 				"title": "Mistral: Mistral Medium 3.1",
 				"model": "mistral-medium-3.1",
 				"modelSource": "openrouter",
-				"modelTotalTokens": 131072, // openrouter
-				"modelOutputTokens": 104857, // openrouter
+				"modelTotalTokens": 131072, // manual
+				"modelOutputTokens": 104857, // manual
+				"deprecated": true,
+				"deprecatedBy": "openrouter",
+				"migration": "Model no longer listed in OpenRouter. Please select a current model.",
 				"apikey": ""
 			},
 			"mistral-nemo": {
@@ -337,8 +343,11 @@
 				"title": "Mistral: Saba",
 				"model": "mistral-saba",
 				"modelSource": "openrouter",
-				"modelTotalTokens": 32768, // openrouter
-				"modelOutputTokens": 26214, // openrouter
+				"modelTotalTokens": 32768, // manual
+				"modelOutputTokens": 26214, // manual
+				"deprecated": true,
+				"deprecatedBy": "openrouter",
+				"migration": "Model no longer listed in OpenRouter. Please select a current model.",
 				"apikey": ""
 			},
 			"mistral-small-24b-instruct-2501": {
@@ -369,10 +378,21 @@
 				"title": "Mistral: Mistral Medium 3.5 (batch)",
 				"model": "mistral-medium-3-5:batch",
 				"modelSource": "openrouter",
-				"modelTotalTokens": 32768, // openrouter
-				"modelOutputTokens": 26214, // openrouter
+				"modelTotalTokens": 32768, // manual
+				"modelOutputTokens": 26214, // manual
 				"deprecated": true,
 				"migration": "OpenRouter batch routing alias — the Mistral API serves no model with this ID. Please use 'mistral-medium-3-5' instead.",
+				"capabilities": {
+					"reasoning": true
+				},
+				"apikey": ""
+			},
+			"mistral-large-4-0": {
+				"title": "Mistral: Mistral Large 4",
+				"model": "mistral-large-4-0",
+				"modelSource": "openrouter",
+				"modelTotalTokens": 1048576, // openrouter
+				"modelOutputTokens": 262144, // openrouter
 				"capabilities": {
 					"reasoning": true
 				},
@@ -749,6 +769,12 @@
 					"properties": [
 						"mistral.mistral-medium-3-5-batch"
 					]
+				},
+				{
+					"value": "mistral-large-4-0",
+					"properties": [
+						"mistral.mistral-large-4-0"
+					]
 				}
 			]
 		},
@@ -971,6 +997,13 @@
 		},
 		"mistral.mistral-medium-3-5-batch": {
 			"object": "mistral-medium-3-5-batch",
+			"properties": [
+				"llm.cloud.apikey",
+				"llm.cloud.modelSource"
+			]
+		},
+		"mistral.mistral-large-4-0": {
+			"object": "mistral-large-4-0",
 			"properties": [
 				"llm.cloud.apikey",
 				"llm.cloud.modelSource"
